@@ -1,18 +1,17 @@
-"use strict";
+import mongoose from "mongoose";
+import os from "os";
+import process from "process";
 
-const mongose = require("mongoose");
-const os = require("os");
-const process = require("process");
 const SECONDS = 5000; //Monitor every 5 seconds
 
-const countConnection = () => {
-  const numConnection = mongose.connections.length;
+export const countConnection = (): void => {
+  const numConnection = mongoose.connections.length;
   console.log(`Number of connections: ${numConnection}`);
 };
 
-const checkOverload = () => {
+export const checkOverload = (): void => {
   setInterval(() => {
-    const numConnection = mongose.connections.length;
+    const numConnection = mongoose.connections.length;
     const numCores = os.cpus().length;
     const memoryUsage = process.memoryUsage().rss;
 
@@ -29,9 +28,4 @@ const checkOverload = () => {
       console.log(`Memory overload`);
     }
   }, SECONDS);
-};
-
-module.exports = {
-  countConnection,
-  checkOverload,
 };

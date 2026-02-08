@@ -1,0 +1,10 @@
+### signup
+
+POST http://localhost:2306/v1/api/shop/signup
+Content-Type: application/json
+
+{
+    "name": "Thanh",
+    "email": "thanh@gmail.com",
+    "password": "123456"
+}

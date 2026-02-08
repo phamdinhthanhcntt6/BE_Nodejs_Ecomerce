@@ -1,4 +1,19 @@
-const dev = {
+interface AppConfig {
+  port: number;
+}
+
+interface DbConfig {
+  host: string;
+  port: number;
+  name: string;
+}
+
+interface Config {
+  app: AppConfig;
+  db: DbConfig;
+}
+
+const dev: Config = {
   app: {
     port: 2306,
   },
@@ -9,7 +24,7 @@ const dev = {
   },
 };
 
-const pro = {
+const pro: Config = {
   app: {
     port: 2306,
   },
@@ -22,4 +37,4 @@ const pro = {
 
 const config = { dev, pro };
 
-module.exports = config;
+export default config;
